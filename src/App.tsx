@@ -15,6 +15,13 @@ function App() {
 
   // Comunique la opción seleccionada al hook useFetchData
   const { data, loading, error } = useFetchData(selectedOption);
+
+  const getIndicatorDescription = (value?: string) => {
+    if (loading) return 'Cargando...';
+    if (error) return error;
+    if (!data) return 'Sin datos';
+    return value ?? 'Sin datos';
+  };
   
   return (
       <Grid container spacing={5} sx={{ justifyContent: "left", alignItems: "center" }}>
@@ -38,35 +45,27 @@ function App() {
         <Grid container size={{ xs: 12, md: 9 }} >
 
           <Grid size={{ xs: 12, md: 3 }}>
-              {data && (
-                <IndicatorUI
-                  title='Temperatura (2m)'
-                  description={`${data.current.temperature_2m} ${data.current_units.temperature_2m}`} />
-              )}
+            <IndicatorUI
+              title='Temperatura (2m)'
+              description={getIndicatorDescription(`${data?.current.temperature_2m ?? 'N/A'} ${data?.current_units.temperature_2m ?? ''}`)} />
           </Grid>
 
           <Grid size={{ xs: 12, md: 3 }}>
-              {data && (
-                <IndicatorUI
-                  title='Temperatura aparente'
-                  description={`${data.current.apparent_temperature} ${data.current_units.apparent_temperature}`} />
-              )}
+            <IndicatorUI
+              title='Temperatura aparente'
+              description={getIndicatorDescription(`${data?.current.apparent_temperature ?? 'N/A'} ${data?.current_units.apparent_temperature ?? ''}`)} />
           </Grid>
 
           <Grid size={{ xs: 12, md: 3 }}>
-              {data && (
-                <IndicatorUI
-                  title='Velocidad del viento'
-                  description={`${data.current.wind_speed_10m} ${data.current_units.wind_speed_10m}`} />
-              )}
+            <IndicatorUI
+              title='Velocidad del viento'
+              description={getIndicatorDescription(`${data?.current.wind_speed_10m ?? 'N/A'} ${data?.current_units.wind_speed_10m ?? ''}`)} />
           </Grid>
 
           <Grid size={{ xs: 12, md: 3 }}>
-              {data && (
-                <IndicatorUI
-                  title='Humedad relativa'
-                  description={`${data.current.relative_humidity_2m} ${data.current_units.relative_humidity_2m}`} />
-              )}
+            <IndicatorUI
+              title='Humedad relativa'
+              description={getIndicatorDescription(`${data?.current.relative_humidity_2m ?? 'N/A'} ${data?.current_units.relative_humidity_2m ?? ''}`)} />
           </Grid>
 
         </Grid>
